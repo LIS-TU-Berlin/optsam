@@ -8,7 +8,7 @@
         <link rel="prefetch" href="../_static/img/lis.png" as="image">
         <link rel="prefetch" href="../_static/img/lis.png" as="image">
 
-    <link rel="shortcut icon" href="../_static/lis.png"><!-- Generated with Sphinx 9.1.0 and Furo 2025.12.19 -->
+    <link rel="shortcut icon" href="../_static/lis.png"><!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
         <title>Test Problems - LIS Optimization &amp; Sampling</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
@@ -293,7 +293,7 @@ def scalar_objective(nlp: op.NLP, x):
     X = [None] * dim
     for i in range(dim):
         X[i] = np.linspace(B[0][i], B[1][i], resolution)
-    X = np.stack(np.meshgrid(*X, indexing=&#39;ij&#39;), axis=-1)
+    X = np.stack(np.meshgrid(*X, indexing='ij'), axis=-1)
 
     if nlp.dimension==2:
         fX = np.array([scalar_objective(nlp, x) for x in X.reshape(-1, dim)])
@@ -304,7 +304,7 @@ def scalar_objective(nlp: op.NLP, x):
 
     fig, ax = plt.subplots()
     ax.contour(X[:,:,0], X[:,:,1], fX, 200)
-    # ax.plot(x[:,0], x[:,1], &#39;o-r&#39;, ms=3)
+    # ax.plot(x[:,0], x[:,1], 'o-r', ms=3)
     ax.set_title(p_name)
     plt.show()
 </pre></div>
@@ -324,7 +324,7 @@ def scalar_objective(nlp: op.NLP, x):
             # x = nlp.getUniformSample()
             x = nlp.getInitializationSample()
             nlp.evaluate(x)
-            komo.view(False, &#39;random init&#39;)
+            komo.view(False, 'random init')
             time.sleep(.2)
 
     if (op.OT.eq in ty) or (op.OT.ineq in ty):
@@ -347,11 +347,11 @@ def scalar_objective(nlp: op.NLP, x):
     # p = problems[5]
     for p in problems:
         nlp = op.make_NLP_Problem(p)
-        print(&#39;===\n&#39;, p, nlp.report(1), &#39;===&#39;)
+        print('===\n', p, nlp.report(1), '===')
         display_any(nlp, p)
 
 #
-if __name__ == &quot;__main__&quot;:
+if __name__ == "__main__":
     main()
 </pre></div>
 </div>

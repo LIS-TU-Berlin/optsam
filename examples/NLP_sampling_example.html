@@ -8,7 +8,7 @@
         <link rel="prefetch" href="../_static/img/lis.png" as="image">
         <link rel="prefetch" href="../_static/img/lis.png" as="image">
 
-    <link rel="shortcut icon" href="../_static/lis.png"><!-- Generated with Sphinx 9.1.0 and Furo 2025.12.19 -->
+    <link rel="shortcut icon" href="../_static/lis.png"><!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
         <title>NLP Sampling example - LIS Optimization &amp; Sampling</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
@@ -270,7 +270,7 @@
 </div>
 <div class="input_area highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">generate_samples</span><span class="p">(</span><span class="n">nlp</span><span class="p">,</span> <span class="n">n</span><span class="p">):</span>
     <span class="n">solver</span> <span class="o">=</span> <span class="n">op</span><span class="o">.</span><span class="n">NLP_Sampler</span><span class="p">(</span><span class="n">nlp</span><span class="p">)</span>
-    <span class="c1">#solver.setOptions() #access to many options - let&#39;s take default</span>
+    <span class="c1">#solver.setOptions() #access to many options - let's take default</span>
     <span class="n">data</span> <span class="o">=</span> <span class="p">[]</span>
     <span class="k">while</span> <span class="nb">len</span><span class="p">(</span><span class="n">data</span><span class="p">)</span><span class="o">&lt;</span><span class="n">n</span><span class="p">:</span>
         <span class="n">ret</span> <span class="o">=</span> <span class="n">solver</span><span class="o">.</span><span class="n">sample</span><span class="p">()</span>
@@ -287,10 +287,10 @@
 </div>
 <div class="input_area highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">display_samples</span><span class="p">(</span><span class="n">nlp</span><span class="p">,</span> <span class="n">data</span><span class="p">):</span>
     <span class="n">komo</span> <span class="o">=</span> <span class="n">nlp</span><span class="o">.</span><span class="n">as_KOMO</span><span class="p">()</span>
-    <span class="k">assert</span> <span class="n">komo</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">,</span> <span class="s1">&#39;this works only for komo problems&#39;</span>
+    <span class="k">assert</span> <span class="n">komo</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">,</span> <span class="s1">'this works only for komo problems'</span>
     <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">data</span><span class="p">:</span>
         <span class="n">phi</span><span class="p">,</span> <span class="n">J</span> <span class="o">=</span> <span class="n">nlp</span><span class="o">.</span><span class="n">evaluate</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
-        <span class="n">komo</span><span class="o">.</span><span class="n">view</span><span class="p">(</span><span class="kc">False</span><span class="p">,</span> <span class="sa">f</span><span class="s1">&#39;data </span><span class="si">{</span><span class="n">x</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">)</span>
+        <span class="n">komo</span><span class="o">.</span><span class="n">view</span><span class="p">(</span><span class="kc">False</span><span class="p">,</span> <span class="sa">f</span><span class="s1">'data </span><span class="si">{</span><span class="n">x</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
         <span class="n">time</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="mf">1.</span><span class="p">)</span>
 </pre></div>
 </div>
@@ -301,10 +301,10 @@
 </div>
 <div class="input_area highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">():</span>
     <span class="n">problems</span> <span class="o">=</span> <span class="n">op</span><span class="o">.</span><span class="n">get_NLP_Problem_names</span><span class="p">()</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;== these are all problems:&#39;</span><span class="p">,</span> <span class="n">problems</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">'== these are all problems:'</span><span class="p">,</span> <span class="n">problems</span><span class="p">)</span>
 
-    <span class="n">nlp</span> <span class="o">=</span> <span class="n">op</span><span class="o">.</span><span class="n">make_NLP_Problem</span><span class="p">(</span><span class="s1">&#39;IK&#39;</span><span class="p">)</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;== we pick &quot;IK&quot; as a problem:</span><span class="se">\n</span><span class="s1">&#39;</span><span class="p">,</span> <span class="n">nlp</span><span class="o">.</span><span class="n">report</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span> <span class="s1">&#39;===&#39;</span><span class="p">)</span>
+    <span class="n">nlp</span> <span class="o">=</span> <span class="n">op</span><span class="o">.</span><span class="n">make_NLP_Problem</span><span class="p">(</span><span class="s1">'IK'</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">'== we pick "IK" as a problem:</span><span class="se">\n</span><span class="s1">'</span><span class="p">,</span> <span class="n">nlp</span><span class="o">.</span><span class="n">report</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span> <span class="s1">'==='</span><span class="p">)</span>
 
     <span class="n">data</span> <span class="o">=</span> <span class="n">generate_samples</span><span class="p">(</span><span class="n">nlp</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span>
     <span class="n">display_samples</span><span class="p">(</span><span class="n">nlp</span><span class="p">,</span> <span class="n">data</span><span class="p">)</span>
@@ -315,7 +315,7 @@
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[ ]:
 </pre></div>
 </div>
-<div class="input_area highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">&quot;__main__&quot;</span><span class="p">:</span>
+<div class="input_area highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
     <span class="n">main</span><span class="p">()</span>
 </pre></div>
 </div>

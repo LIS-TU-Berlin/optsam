@@ -8,7 +8,7 @@
         <link rel="prefetch" href="_static/img/lis.png" as="image">
         <link rel="prefetch" href="_static/img/lis.png" as="image">
 
-    <link rel="shortcut icon" href="_static/lis.png"><!-- Generated with Sphinx 9.1.0 and Furo 2025.12.19 -->
+    <link rel="shortcut icon" href="_static/lis.png"><!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
         <title>LIS Optimization &amp; Sampling</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="_static/styles/furo.css?v=7bdb33bb" />
@@ -254,9 +254,20 @@
 </div>
 <div class="toctree-wrapper compound">
 </div>
-<section id="optsam-optimization-and-sampling-library">
+<section class="tex2jax_ignore mathjax_ignore" id="optsam-optimization-and-sampling-library">
 <h1>OptSam - Optimization and Sampling Library<a class="headerlink" href="#optsam-optimization-and-sampling-library" title="Link to this heading">¶</a></h1>
-<p>A package defining an NLP abstraction, including constrained sparse NLP solvers, NLP sampling, zero-order methods, and test problems.</p>
+<p>A package defining an NLP abstraction, including constrained sparse NLP solvers, NLP sampling, zero-order methods, and test problems. The core abstraction is a (constrained) nonlinear program of the form</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[\min_{x \in \mathbb{R}^n} \sum_{j\in\texttt{F}} \phi_j(x) + \sum_{j\in\texttt{S}} \phi_j(x)^{\!\top} \phi_j(x) 
+\quad\text{s.t.}\quad
+	\underset{j\in\texttt{I}}{\forall} \phi_j(x) \le 0,
+	\underset{j\in\texttt{E}}{\forall} \phi_j(x) = 0 ~.\]</div>
+</div>
+<p>Note that <span class="math notranslate nohighlight">\(\phi: \mathbb{R}^n \to \mathbb{R}^d\)</span> is a single feature function where some entries define scalar cost terms (<span class="math notranslate nohighlight">\(\texttt{F}\)</span>), some define least squares terms (<span class="math notranslate nohighlight">\(\texttt{S}\)</span>), some define inequalities (<span class="math notranslate nohighlight">\(\texttt{I}\)</span>), and some equalities (<span class="math notranslate nohighlight">\(\texttt{E}\)</span>).
+The solver requires access to an evaluate function, that returns <span class="math notranslate nohighlight">\(\phi(x) \in \mathbb{R}^d\)</span> and the Jacobian of <span class="math notranslate nohighlight">\(J(x) \in \mathbb{R}^{d\times n}\)</span> (optionally sparse in triplet format).
+That Jacobian also defines the Gauss-Newton Hessian approximation for the least squares terms.
+Optionally, the user can provide an additional <code class="docutils literal notranslate"><span class="pre">getFHessian</span></code> method, which should return the Hessian of the sum of all <span class="math notranslate nohighlight">\(\texttt{F}\)</span> terms.</p>
 <section id="installation">
 <h2>Installation:<a class="headerlink" href="#installation" title="Link to this heading">¶</a></h2>
 <div class="highlight-none notranslate"><div class="highlight"><pre><span></span>  pip install optsam
@@ -350,5 +361,7 @@
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/scripts/furo.js?v=46bd48cc"></script>
     <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script>window.MathJax = {"tex": {"inlineMath": [["$", "$"], ["\\(", "\\)"]], "processEscapes": true}, "options": {"ignoreHtmlClass": "tex2jax_ignore|mathjax_ignore|document", "processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
     </body>
 </html>

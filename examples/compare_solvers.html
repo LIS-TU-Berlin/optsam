@@ -8,7 +8,7 @@
         <link rel="prefetch" href="../_static/img/lis.png" as="image">
         <link rel="prefetch" href="../_static/img/lis.png" as="image">
 
-    <link rel="shortcut icon" href="../_static/lis.png"><!-- Generated with Sphinx 9.1.0 and Furo 2025.12.19 -->
+    <link rel="shortcut icon" href="../_static/lis.png"><!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
         <title>Solvers - LIS Optimization &amp; Sampling</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
@@ -265,13 +265,13 @@ import matplotlib.pylab as plt
 import time
 
 method_info = {
-    &#39;none&#39;: (False),
-    &#39;GradientDescent&#39;: (False), &#39;Rprop&#39;: (False), &#39;LBFGS&#39;: (False), &#39;Newton&#39;: (False),
-    &#39;AugmentedLag&#39;: (True), &#39;LogBarrier&#39;: (True), &#39;slackGN_logBarrier&#39;: (True), &#39;SquaredPenalty&#39;: (True), &#39;singleSquaredPenalty&#39;: (True),
-    &#39;slackGN&#39;: (True),
-    &#39;NLopt&#39;: (True), &#39;Ipopt&#39;: (True), &#39;slackGN_Ipopt&#39;: (True), &#39;Ceres&#39;: (True),
-    &#39;LSBO&#39;: (False), &#39;greedy&#39;: (False), &#39;NelderMead&#39;: (False),
-    &#39;CMA&#39;: (False), &#39;LS_CMA&#39;: (False), &#39;ES&#39;: (False),
+    'none': (False),
+    'GradientDescent': (False), 'Rprop': (False), 'LBFGS': (False), 'Newton': (False),
+    'AugmentedLag': (True), 'LogBarrier': (True), 'slackGN_logBarrier': (True), 'SquaredPenalty': (True), 'singleSquaredPenalty': (True),
+    'slackGN': (True),
+    'NLopt': (True), 'Ipopt': (True), 'slackGN_Ipopt': (True), 'Ceres': (True),
+    'LSBO': (False), 'greedy': (False), 'NelderMead': (False),
+    'CMA': (False), 'LS_CMA': (False), 'ES': (False),
 }
 
 
@@ -281,15 +281,15 @@ def run(nlp: op.NLP, method: op.OptMethod, fixed_x0: npt.NDArray[np.float64]):
     sol.setOptions(method=method, stopTolerance=1e-4, damping=1e-3)
     sol.setInitialization(fixed_x0)
     ret = sol.solve()
-    print(f&#39;-- method {method}: {ret}&#39;)
+    print(f'-- method {method}: {ret}')
     return sol.getTrace_best()
 
 def main():
     problems = op.get_NLP_Problem_names()
-    print(&#39;-- all problems:&#39;, problems)
+    print('-- all problems:', problems)
 
-    # problems = [&#39;square&#39;, &#39;Rugged&#39;, &#39;Rastrigin&#39;, &#39;Rosenbrock&#39;, &#39;Ackley&#39;, &#39;Himmelblau&#39;, &#39;Box&#39;, &#39;Modes&#39;, &#39;Wedge&#39;, &#39;HalfCircle&#39;, &#39;LinearProgram&#39;, &#39;IK&#39;, &#39;IKobstacle&#39;, &#39;IKtorus&#39;, &#39;PushToReach&#39;, &#39;StableSphere&#39;, &#39;SpherePacking&#39;, &#39;MinimalConvexCore&#39;]
-    problems = [&#39;square&#39;,  &#39;Modes&#39;, &#39;LinearProgram&#39;, &#39;IK&#39;, &#39;IKobstacle&#39;, &#39;SpherePacking&#39;, &#39;MinimalConvexCore&#39;]
+    # problems = ['square', 'Rugged', 'Rastrigin', 'Rosenbrock', 'Ackley', 'Himmelblau', 'Box', 'Modes', 'Wedge', 'HalfCircle', 'LinearProgram', 'IK', 'IKobstacle', 'IKtorus', 'PushToReach', 'StableSphere', 'SpherePacking', 'MinimalConvexCore']
+    problems = ['square',  'Modes', 'LinearProgram', 'IK', 'IKobstacle', 'SpherePacking', 'MinimalConvexCore']
     methods = [op.OptMethod.AugmentedLag, op.OptMethod.LBFGS, op.OptMethod.Rprop, op.OptMethod.Newton ]
     probs = problems
 
@@ -305,19 +305,19 @@ def main():
         ty = nlp.getTypes()
         is_constrained = (op.OT.eq in ty) or (op.OT.ineq in ty)
 
-        print(&#39;===&#39;, p, &#39;===&#39;)
+        print('===', p, '===')
         print(nlp.report(1))
-        print(&#39;=============&#39;)
+        print('=============')
 
         for m in methods:
             traces[m.name] = []
 
         for s in range(seeds):
-            print(&#39;--&#39;, s)
+            print('--', s)
             x0 = nlp.getInitializationSample()
             for m in methods:
                 is_constrained_method = method_info[m.name]
-                print(&#39;--&#39;, m)
+                print('--', m)
                 if is_constrained and not is_constrained_method:
                     nlp_tmp = nlp.aug_lag(muSquaredPenalty=1e2)
                 else:
@@ -325,26 +325,26 @@ def main():
                 best_trace = run(nlp_tmp, m, x0)
                 traces[m.name].append(best_trace)
 
-        print(&#39;-- plot&#39;)
-        ax.set_title(f&#39;{p} ({nlp.dimension}D)&#39;)
+        print('-- plot')
+        ax.set_title(f'{p} ({nlp.dimension}D)')
         color = 0
         x_min = 1
         for m in methods:
             for i,t in enumerate(traces[m.name]):
-                ax.plot(t, color=f&#39;C{color}&#39;, label=(str(m.name) if i==0 else None))
+                ax.plot(t, color=f'C{color}', label=(str(m.name) if i==0 else None))
                 x_min = min(x_min, np.min(t))
             color += 1
         if x_min&gt;1e-10:
-            ax.set_yscale(&#39;log&#39;)
+            ax.set_yscale('log')
 
-        ax.legend(loc=&quot;upper right&quot;)
+        ax.legend(loc="upper right")
 
         del nlp
 
     fig.tight_layout()
     plt.show()
 
-if __name__ == &quot;__main__&quot;:
+if __name__ == "__main__":
     main()
 </pre></div>
 </div>

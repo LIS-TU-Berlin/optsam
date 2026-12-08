@@ -8,7 +8,7 @@
         <link rel="prefetch" href="../_static/img/lis.png" as="image">
         <link rel="prefetch" href="../_static/img/lis.png" as="image">
 
-    <link rel="shortcut icon" href="../_static/lis.png"><!-- Generated with Sphinx 9.1.0 and Furo 2025.12.19 -->
+    <link rel="shortcut icon" href="../_static/lis.png"><!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
         <title>NLP interface &amp; Solver basics - LIS Optimization &amp; Sampling</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
@@ -366,7 +366,7 @@ B = nlp.bounds
 X = [None] * nlp.dimension
 for i in range(nlp.dimension):
     X[i] = np.linspace(B[0][i], B[1][i], 30)
-X = np.stack(np.meshgrid(*X, indexing=&#39;ij&#39;), axis=-1)
+X = np.stack(np.meshgrid(*X, indexing='ij'), axis=-1)
 fX = np.array([nlp.eval_scalar(x)[0] for x in X.reshape(-1, nlp.dimension)])
 fX = fX.reshape(X.shape[:-1])
 </pre></div>
@@ -381,12 +381,12 @@ fX = fX.reshape(X.shape[:-1])
 ax1 = fig.add_subplot(121)
 ax1.contour(X[:,:,0], X[:,:,1], fX, 200)
 for x in trace_x:
-    ax1.plot(x[:,0], x[:,1], &#39;o-r&#39;, ms=3)
+    ax1.plot(x[:,0], x[:,1], 'o-r', ms=3)
 
-ax2 = fig.add_subplot(122, projection=&#39;3d&#39;)
+ax2 = fig.add_subplot(122, projection='3d')
 ax2.plot_wireframe(X[:,:,0], X[:,:,1], fX)
 for x,f in zip(trace_x, trace_f):
-    ax2.plot(x[:,0], x[:,1], f, &#39;o-r&#39;, ms=3)
+    ax2.plot(x[:,0], x[:,1], f, 'o-r', ms=3)
 
 plt.show()
 </pre></div>
@@ -396,7 +396,7 @@ plt.show()
 <div class="prompt empty docutils container">
 </div>
 <div class="output_area docutils container">
-<img alt="../../html/.doctrees/nbsphinx/examples_nlp_interface_11_0.png" src="../../html/.doctrees/nbsphinx/examples_nlp_interface_11_0.png" />
+<img alt="../_images/examples_nlp_interface_11_0.png" src="../_images/examples_nlp_interface_11_0.png" />
 </div>
 </div>
 <p>Finally, an example to check the derivatives (Jacobian of all problem features) at random initialization points:</p>
