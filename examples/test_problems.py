@@ -17,13 +17,17 @@
 # %% [markdown]
 # # Test Problems
 #
-# This script loops through all test problems, displays their signature, cost function, and -- if robotics problem -- komo scene.
+# This script loops through all test problems, prints their signature, plots the cost function, and
+# -- if it is a robotics problem -- displays the scene.
 
 # %%
-import optsam as op
-import numpy as np
-import matplotlib.pylab as plt
 import time
+
+import matplotlib.pylab as plt
+import numpy as np
+
+import optsam as op
+from optsam.helpers import print_info
 
 def scalar_objective(nlp: op.NLP, x):
     phi, _ = nlp.evaluate(x)
@@ -40,9 +44,11 @@ def scalar_objective(nlp: op.NLP, x):
             cost += value * value
     return cost
 
+
 # %% [markdown]
 #
 # The following is a plotting helper problem: It creates a 2D grid; if the problem is 2D it evaluates on that grid; otherwise on a random hyperplane (determined by x0). Then plots.
+
 
 # %%
 def display_2d_unconstrained(nlp: op.NLP, p_name, resolution=30):
@@ -53,9 +59,9 @@ def display_2d_unconstrained(nlp: op.NLP, p_name, resolution=30):
     X = [None] * dim
     for i in range(dim):
         X[i] = np.linspace(B[0][i], B[1][i], resolution)
-    X = np.stack(np.meshgrid(*X, indexing='ij'), axis=-1) 
+    X = np.stack(np.meshgrid(*X, indexing="ij"), axis=-1)
 
-    if nlp.dimension==2:
+    if nlp.dimension == 2:
         fX = np.array([scalar_objective(nlp, x) for x in X.reshape(-1, dim)])
     else:
         f = lambda x: scalar_objective(nlp, np.concatenate((x, x0[2:])))
@@ -63,17 +69,19 @@ def display_2d_unconstrained(nlp: op.NLP, p_name, resolution=30):
     fX = fX.reshape(X.shape[:-1])
 
     fig, ax = plt.subplots()
-    ax.contour(X[:,:,0], X[:,:,1], fX, 200)
+    ax.contour(X[:, :, 0], X[:, :, 1], fX, 200)
     # ax.plot(x[:,0], x[:,1], 'o-r', ms=3)
     ax.set_title(p_name)
     plt.show()
+
 
 # %% [markdown]
 #
 # The following displays a problem more generically: If it has constraints, it is converted to unconstraint (using the Augmented Lagrangian). If it is a robotics problem, it also displays the komo scene.
 
+
 # %%
-def display_any(nlp: op.NLP, p_name):
+def display(nlp: op.NLP, p_name):
     ty = nlp.types
 
     komo = nlp.as_KOMO()
@@ -82,30 +90,35 @@ def display_any(nlp: op.NLP, p_name):
             # x = nlp.getUniformSample()
             x = nlp.getInitializationSample()
             nlp.evaluate(x)
-            komo.view(False, 'random init')
-            time.sleep(.2)
+            komo.view(False, "random init")
+            time.sleep(0.2)
 
     if (op.OT.eq in ty) or (op.OT.ineq in ty):
-        nlp_org = nlp
-        nlp = nlp.aug_lag(1e1, -1.)
+        nlp = nlp.aug_lag(1e1, -1.0)
 
     display_2d_unconstrained(nlp, p_name)
+
 
 # %% [markdown]
 #
 # We can now loop through all test problems, print their signatur, and display.
 
+
 # %%
 def main():
-    problems = op.get_NLP_Problem_names() # some pre-defined benchmark problems
+    problems = op.get_NLP_Problem_names()  # some pre-defined benchmark problems
     print(problems)
 
     # p = problems[5]
     for p in problems:
-        nlp = op.make_NLP_Problem(p)
-        print('===\n', p, nlp.report(1), '===')
-        display_any(nlp, p)
+        try:
+            nlp = op.make_NLP_Problem(p)
+            print_info(nlp, p)
+            display(nlp, p)
+        except Exception:
+            print('error')
+        
 
-# 
+#
 if __name__ == "__main__":
     main()

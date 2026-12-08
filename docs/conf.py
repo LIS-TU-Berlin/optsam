@@ -44,6 +44,8 @@ extensions = [
     "nbsphinx",
 ]
 
+myst_enable_extensions = ["dollarmath", "amsmath"]
+
 source_suffix = {
     ".md": "markdown",
     ".rst": "restructuredtext",
@@ -55,7 +57,7 @@ templates_path = ["_templates"]
 # List of patterns, relative to source directory, that match files and
 # directories to ignore when looking for source files.
 # This pattern also affects html_static_path and html_extra_path.
-exclude_patterns = []
+exclude_patterns = ["_build", "Thumbs.db", ".DS_Store"]
 
 # NbSphinx settings
 nbsphinx_execute = 'never'
@@ -86,3 +88,31 @@ html_theme_options = {
 
 html_static_path = ["_static"]
 html_css_files = []
+
+
+# -- Fix nbsphinx figure paths -----------------------------------------------
+# docs/examples is a symlink to ../examples. nbsphinx refers to extracted
+# notebook figures (in _build/doctrees/nbsphinx) by a path relative to the
+# notebook, i.e. "../_build/...". Sphinx resolves that path *through* the
+# symlink, which ends up outside docs/ ("image file not readable"). Rewriting
+# these URIs to be srcdir-absolute ("/_build/...") avoids the symlink.
+def _fix_nbsphinx_image_paths(app, doctree):
+    from docutils import nodes
+
+    auxdir = getattr(app.env, "nbsphinx_auxdir", None)
+    if auxdir is None:
+        return
+    aux_rel = os.path.relpath(auxdir, app.srcdir)
+    doc_dir = os.path.dirname(app.env.docname)
+    for node in doctree.findall(nodes.image):
+        uri = node["uri"]
+        if "://" in uri or uri.startswith(("/", "data:")):
+            continue
+        path = os.path.normpath(os.path.join(doc_dir, uri))
+        if path.startswith(aux_rel + os.sep):
+            node["uri"] = "/" + path.replace(os.sep, "/")
+
+
+def setup(app):
+    # run before Sphinx's image collector (priority 500)
+    app.connect("doctree-read", _fix_nbsphinx_image_paths, priority=400)

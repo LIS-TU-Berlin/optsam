@@ -20,7 +20,7 @@ jobs:
 
       - name: Install Ubuntu Dependencies
         run: |
-          sudo apt install pandoc liblapack3 libglut3.12 libglu1-mesa libfreetype6 fonts-ubuntu
+          sudo apt install pandoc liblapack3 libglu1-mesa libfreetype6 fonts-ubuntu
           cd /usr/lib/x86_64-linux-gnu/ && sudo ln -s libglut.so.3.12 libglut.so.3
 
       - name: Install Python Dependencies

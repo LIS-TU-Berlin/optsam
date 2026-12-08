@@ -1,6 +1,8 @@
-import optsam as op
-import numpy as np
 import time
+
+import numpy as np
+import optsam as op
+
 
 def generate_samples(nlp : op.NLP, n):
     solver = op.NLP_Sampler(nlp)
